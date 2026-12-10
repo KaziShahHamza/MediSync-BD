@@ -2,6 +2,23 @@
 
 A full-stack personal health dashboard for tracking health metrics, medicines, doctors, prescriptions, medical reports, lifestyle scores, blood donor requests, and AI-assisted health summaries.
 
+## Design & UI Preview
+
+- **Figma Design**: [MediSync on Figma](https://www.figma.com/design/Bdd2oF2yPWNJZDqm08U31k/MediSync?node-id=0-1&t=eSfSu3Ak84MerSCx-1)
+- **Local Design Assets**: [`figma/pages/`](figma/pages/)
+
+| Landing Page | Dashboard (Light) | Dashboard (Dark) | Mobile AI Assistant |
+| :---: | :---: | :---: | :---: |
+| <img src="figma/pages/landing-page.png" alt="Landing Page" height="260" /> | <img src="figma/pages/dashboard.png" alt="Dashboard Light" height="260" /> | <img src="figma/pages/dashboard-dark.png" alt="Dashboard Dark" height="260" /> | <img src="figma/pages/ai-assistant-mobile.png" alt="Mobile AI Assistant" height="260" /> |
+
+| Health Tracking | Medicines | Doctors |
+| :---: | :---: | :---: |
+| <img src="figma/pages/health-tracking.png" alt="Health Tracking" height="260" /> | <img src="figma/pages/medicines.png" alt="Medicines" height="260" /> | <img src="figma/pages/doctors.png" alt="Doctors" height="260" /> |
+
+| Blood Donor Search | 1-Page Clinical Report | Emergency Medical Card |
+| :---: | :---: | :---: |
+| <img src="figma/pages/blood-search.png" alt="Blood Search" height="260" /> | <img src="figma/pages/clinical-health-report.png" alt="Clinical Health Report" height="260" /> | <img src="figma/pages/emergency-medical-card.png" alt="Emergency Medical Card" height="260" /> |
+
 ## Tech Stack
 
 - **Frontend (`client/`)**: React 19, Vite 7, React Router 7, Tailwind CSS v4, Chart.js (`react-chartjs-2`), Lucide React, React Icons, jsPDF + html2canvas.
