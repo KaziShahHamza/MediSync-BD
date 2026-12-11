@@ -20,6 +20,7 @@ import {
   changePassword,
   forgotPassword,
   resetPassword,
+  deleteAccount,
 } from "../controllers/authController.js";
 import auth from "../middlewares/auth.js";
 import {
@@ -38,6 +39,7 @@ import {
   changePasswordSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
+  deleteAccountSchema,
 } from "../validators/auth.schema.js";
 
 const router = express.Router();
@@ -118,6 +120,15 @@ router.post(
   authRateLimiter,
   validate(resetPasswordSchema),
   resetPassword,
+);
+
+// Permanently delete the authenticated user's account and all owned health records.
+router.delete(
+  "/account",
+  authRateLimiter,
+  auth,
+  validate(deleteAccountSchema),
+  deleteAccount,
 );
 
 export default router;

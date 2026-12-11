@@ -92,6 +92,13 @@ export const demoLoginSchema = z.strictObject({
     .max(40, { message: "Invalid demo persona key." }),
 });
 
+export const deleteAccountSchema = z.strictObject({
+  confirmation: z.literal("DELETE", {
+    message: 'Please type "DELETE" to confirm account deletion.',
+  }),
+  password: z.string().optional(),
+});
+
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
@@ -101,3 +108,4 @@ export type VerifyEmailOtpInput = z.infer<typeof verifyEmailOtpSchema>;
 export type ResendVerificationOtpInput = z.infer<typeof resendVerificationOtpSchema>;
 export type GoogleAuthInput = z.infer<typeof googleAuthSchema>;
 export type DemoLoginInput = z.infer<typeof demoLoginSchema>;
+export type DeleteAccountInput = z.infer<typeof deleteAccountSchema>;
