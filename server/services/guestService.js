@@ -91,30 +91,30 @@ async function destroyGuestCloudinaryAssets(publicIds) {
   }
 }
 
-// Purges all expired guest accounts and every user-owned record across collections.
-export async function cleanupExpiredGuestSessions() {
-  const now = new Date();
-  const expiredUsers = await User.find({
-    role: "guest",
-    guestExpiresAt: { $lte: now },
-  })
-    .select("_id profilePhotoPublicId profilePhotoUrl")
-    .lean();
-
-  if (expiredUsers.length === 0) {
+// Purges the given user accounts, all owned MongoDB documents, and Cloudinary assets.
+export async function purgeUserAccounts(userIds) {
+  if (!Array.isArray(userIds) || userIds.length === 0) {
     return { deletedUsers: 0 };
   }
 
-  const expiredIds = expiredUsers.map((user) => user._id);
+  const users = await User.find({ _id: { $in: userIds } })
+    .select("_id profilePhotoPublicId profilePhotoUrl")
+    .lean();
+
+  if (users.length === 0) {
+    return { deletedUsers: 0 };
+  }
+
+  const targetIds = users.map((user) => user._id);
 
   const [medicines, prescriptions, reports] = await Promise.all([
-    Medicine.find({ user: { $in: expiredIds } }).select("imageUrl").lean(),
-    Prescription.find({ user: { $in: expiredIds } }).select("imageUrl").lean(),
-    Report.find({ user: { $in: expiredIds } }).select("imageUrl").lean(),
+    Medicine.find({ user: { $in: targetIds } }).select("imageUrl").lean(),
+    Prescription.find({ user: { $in: targetIds } }).select("imageUrl").lean(),
+    Report.find({ user: { $in: targetIds } }).select("imageUrl").lean(),
   ]);
 
   const cloudinaryIds = [
-    ...expiredUsers.map(
+    ...users.map(
       (u) =>
         u.profilePhotoPublicId || extractCloudinaryPublicId(u.profilePhotoUrl),
     ),
@@ -126,24 +126,41 @@ export async function cleanupExpiredGuestSessions() {
   await destroyGuestCloudinaryAssets(cloudinaryIds);
 
   await Promise.all([
-    Profile.deleteMany({ user: { $in: expiredIds } }),
-    Medicine.deleteMany({ user: { $in: expiredIds } }),
-    Prescription.deleteMany({ user: { $in: expiredIds } }),
-    Report.deleteMany({ user: { $in: expiredIds } }),
-    HealthLog.deleteMany({ user: { $in: expiredIds } }),
-    Doctor.deleteMany({ user: { $in: expiredIds } }),
-    LifestyleAssessment.deleteMany({ user: { $in: expiredIds } }),
-    AIReport.deleteMany({ user: { $in: expiredIds } }),
-    AIChat.deleteMany({ user: { $in: expiredIds } }),
-    AIChatData.deleteMany({ user: { $in: expiredIds } }),
-    AIChatDailyUsage.deleteMany({ user: { $in: expiredIds } }),
-    EmergencyAlert.deleteMany({ user: { $in: expiredIds } }),
-    BloodRequest.deleteMany({ user: { $in: expiredIds } }),
+    Profile.deleteMany({ user: { $in: targetIds } }),
+    Medicine.deleteMany({ user: { $in: targetIds } }),
+    Prescription.deleteMany({ user: { $in: targetIds } }),
+    Report.deleteMany({ user: { $in: targetIds } }),
+    HealthLog.deleteMany({ user: { $in: targetIds } }),
+    Doctor.deleteMany({ user: { $in: targetIds } }),
+    LifestyleAssessment.deleteMany({ user: { $in: targetIds } }),
+    AIReport.deleteMany({ user: { $in: targetIds } }),
+    AIChat.deleteMany({ user: { $in: targetIds } }),
+    AIChatData.deleteMany({ user: { $in: targetIds } }),
+    AIChatDailyUsage.deleteMany({ user: { $in: targetIds } }),
+    EmergencyAlert.deleteMany({ user: { $in: targetIds } }),
+    BloodRequest.deleteMany({ user: { $in: targetIds } }),
   ]);
 
-  const userDeleteResult = await User.deleteMany({ _id: { $in: expiredIds } });
+  const userDeleteResult = await User.deleteMany({ _id: { $in: targetIds } });
 
   return { deletedUsers: userDeleteResult.deletedCount || 0 };
+}
+
+// Purges all expired guest accounts and every user-owned record across collections.
+export async function cleanupExpiredGuestSessions() {
+  const now = new Date();
+  const expiredUsers = await User.find({
+    role: "guest",
+    guestExpiresAt: { $lte: now },
+  })
+    .select("_id")
+    .lean();
+
+  if (expiredUsers.length === 0) {
+    return { deletedUsers: 0 };
+  }
+
+  return purgeUserAccounts(expiredUsers.map((user) => user._id));
 }
 
 // Provisions a temporary 2-hour writable guest account with starter profile data.

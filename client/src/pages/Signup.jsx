@@ -9,6 +9,7 @@ import { ArrowRight } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
+import DemoPersonaPicker from "../components/auth/DemoPersonaPicker";
 import GoogleAuthButton from "../components/auth/GoogleAuthButton";
 import apiClient from "../utils/apiClient";
 import { validateSignupForm } from "../utils/auth/authValidation";
@@ -313,6 +314,8 @@ export default function Signup() {
           </Link>
         </p>
       </form>
+
+      <DemoPersonaPicker disabled={loading} onError={setError} />
     </AuthLayout>
   );
 }

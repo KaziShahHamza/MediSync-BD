@@ -20,6 +20,7 @@ import {
 import { authenticateWithGoogle } from "../services/googleAuthService.js";
 import { listDemoPersonas, loginDemoPersona } from "../services/demoService.js";
 import { createGuestSession } from "../services/guestService.js";
+import { deleteUserAccount } from "../services/accountDeletionService.js";
 import { checkGuestUploadAllowance } from "../middlewares/guestQuotaGuard.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 
@@ -310,6 +311,32 @@ export async function resetPassword(req, res) {
 
     return res.status(500).json({
       message: "Failed to reset password",
+    });
+  }
+}
+
+// Permanently delete the authenticated user's account, data, and session cookie.
+export async function deleteAccount(req, res) {
+  try {
+    const { password, confirmation } = req.body;
+    const result = await deleteUserAccount({
+      userId: req.userId,
+      password,
+      confirmation,
+    });
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    clearAuthCookie(req, res);
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Delete account error:", error);
+
+    return res.status(500).json({
+      message: "Failed to delete account",
     });
   }
 }

@@ -25,6 +25,7 @@ import MedicalInfoSection from "../components/settings/MedicalInfoSection";
 import EmergencyContactsSection from "../components/settings/EmergencyContactsSection";
 import BloodDonationSection from "../components/settings/BloodDonationSection";
 import ChangePasswordSection from "../components/settings/ChangePasswordSection";
+import DeleteAccountSection from "../components/settings/DeleteAccountSection";
 
 import useSettingsForm from "../hooks/settings/useSettingsForm";
 
@@ -281,8 +282,9 @@ export default function Settings() {
               </div>
             </form>
 
-            <div id="settings-security" className="scroll-mt-24">
+            <div id="settings-security" className="scroll-mt-24 space-y-6">
               <ChangePasswordSection />
+              <DeleteAccountSection />
             </div>
           </div>
         </div>

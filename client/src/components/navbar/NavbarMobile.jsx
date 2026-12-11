@@ -27,6 +27,7 @@ import {
 import { useProfile } from "../../context/ProfileContext";
 import { useTheme } from "../../context/ThemeContext";
 import { EASE_STANDARD, MOTION_DURATION } from "../motion/motionTokens";
+import { NavbarDemoMobileSection } from "./NavbarDemoDropdown";
 import ThemeToggle from "./ThemeToggle";
 
 export default function NavbarMobile({
@@ -200,6 +201,10 @@ export default function NavbarMobile({
                     {!user && navItem("/lifestyle", "Lifestyle Score", Coffee)}
                   </div>
                 </div>
+
+                {!user && (
+                  <NavbarDemoMobileSection onNavigation={handleNavigation} />
+                )}
 
                 <p className="mobile-drawer-section-label">
                   {user ? "Account & Appearance" : "Get Started"}
