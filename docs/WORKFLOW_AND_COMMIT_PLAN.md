@@ -90,7 +90,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 ### Phase 12 (Optional) — `feat/*` → **PR #17+**
 - [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Hydrogen + Low)** *(batch by page)*
 - [ ] **PR #15f (Optional — Google Drive Data Storage)**: `feat(drive): allow users to connect their Google Drive ID for private, user-owned health data storage` — **(Hydrogen + Medium)**
-- [ ] **PR #15g (Optional — Account Deletion)**: `feat(account): add cascading user account and health data deletion with password/OTP confirmation` — **(Hydrogen + Low)**
+- [x] **PR #15g (Optional — Account Deletion)**: `feat(account): add cascading user account and health data deletion with password/OTP confirmation` — **(Hydrogen + Low)** *(Done in PR #32)*
 
 ---
 
