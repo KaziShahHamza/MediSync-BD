@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import { NavbarDropdown } from "./Navbar";
+import NavbarDemoDropdown from "./NavbarDemoDropdown";
 import ThemeToggle from "./ThemeToggle";
 import { useProfile } from "../../context/ProfileContext";
 
@@ -104,6 +105,8 @@ export default function NavbarDesktop({
             <Coffee size={18} strokeWidth={2} />
             <span>Lifestyle Score</span>
           </Link>
+
+          <NavbarDemoDropdown onNavigation={onNavigation} />
 
           <Link
             to="/login"
