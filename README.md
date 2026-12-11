@@ -124,3 +124,14 @@ find server -name "*.js" -not -path "*/node_modules/*" -print0 | xargs -0 -n1 no
 
 - `main` is kept clean and untouched by direct commits.
 - All changes are developed on short-lived branches, merged via Pull Request into `main`, and deleted after merge.
+
+## Testing
+
+- **Server Unit & Integration Tests (Vitest + Supertest)**:
+  ```bash
+  cd server && npm test
+  ```
+- **Client End-to-End Tests (Playwright)**:
+  ```bash
+  cd client && npm run test:e2e
+  ```

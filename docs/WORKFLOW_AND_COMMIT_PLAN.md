@@ -73,10 +73,10 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 1b. `feat(validation): add NumberInput and PhoneInput guards with shared limits` — **(Neon + Medium)**
 - [x] 1c. `feat(validation): align client validators with server limits and show field-level API errors` — **(Neon + Medium)**
 - [x] 2. `fix(deploy): resolve Vercel production login and missing Demo personas on deployed environment` — **(Neon + Medium)**
-- [ ] 3. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
-- [ ] 4. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
-- [ ] 5. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
-- [ ] 6. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
+- [x] 3. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
+- [x] 4. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
+- [x] 5. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
+- [x] 6. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
 
 ### Phase 11 — `feat/ts-foundation` (~44 Core Contract Files, `allowJs: true`) → **PR #16**
 - [x] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
