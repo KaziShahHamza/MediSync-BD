@@ -117,7 +117,7 @@ export async function findActiveRequests({
 
   return BloodRequest.find(query)
     .select(
-      "_id bloodGroup bagsNeeded neededWithinDays compensationOffered location hospital contactPhone requesterName notes createdAt expiresAt user",
+      "_id bloodGroup bagsNeeded neededWithinDays compensationOffered location hospital contactPhone requesterName notes isDemo createdAt expiresAt user",
     )
     .sort({
       createdAt: -1,

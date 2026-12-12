@@ -90,6 +90,12 @@ const bloodRequestSchema = new mongoose.Schema(
       default: "",
     },
 
+    // Flags seeded sample blood requests so the UI displays a Demo Only label.
+    isDemo: {
+      type: Boolean,
+      default: false,
+    },
+
     // Only guests receive a management token.
     // Authenticated users are authorized through their account.
     managementTokenHash: {

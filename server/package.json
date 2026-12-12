@@ -9,7 +9,8 @@
     "start": "tsx server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "seed:demo": "tsx scripts/seedDemoPersonas.js"
+    "seed:demo": "tsx scripts/seedDemoPersonas.js",
+    "seed:blood-requests": "tsx scripts/seedDemoBloodRequests.js"
   },
   "author": "",
   "license": "ISC",

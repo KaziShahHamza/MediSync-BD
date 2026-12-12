@@ -46,6 +46,12 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
                 My request
               </span>
             )}
+
+            {request.isDemo && (
+              <span className="mt-0.5 inline-block rounded-full border border-amber-300/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                Demo Only
+              </span>
+            )}
           </div>
         </div>
 
@@ -140,6 +146,12 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
                 {canManage && (
                   <span className="rounded-full bg-[var(--color-primary-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-primary)]">
                     My request
+                  </span>
+                )}
+
+                {request.isDemo && (
+                  <span className="rounded-full border border-amber-300/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                    Demo Only
                   </span>
                 )}
               </div>
