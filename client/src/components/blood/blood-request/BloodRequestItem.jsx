@@ -93,9 +93,11 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
           <p className="text-xs font-medium text-[var(--color-secondary)]">
             {formatTimeAgo(request.createdAt)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
-            {request.isDemo ? "Always active" : formatExpiry(request.expiresAt)}
-          </p>
+          {!request.isDemo && (
+            <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
+              {formatExpiry(request.expiresAt)}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center justify-end gap-1.5">
@@ -157,10 +159,8 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
               </div>
 
               <p className="mt-0.5 text-xs text-[var(--color-muted)]">
-                {formatTimeAgo(request.createdAt)} ·{" "}
-                {request.isDemo
-                  ? "Always active"
-                  : formatExpiry(request.expiresAt)}
+                {formatTimeAgo(request.createdAt)}
+                {!request.isDemo && ` · ${formatExpiry(request.expiresAt)}`}
               </p>
             </div>
           </div>
