@@ -8,7 +8,9 @@ import "dotenv/config";
 import mongoose from "mongoose";
 
 import BloodRequest from "../models/BloodRequest.js";
-import { getRequestExpiry } from "../utils/blood/bloodRequestHelpers.js";
+
+// Far-future expiry so MongoDB's TTL index never removes seeded demo requests.
+const PERSISTENT_DEMO_EXPIRY = new Date("2099-12-31T23:59:59.000Z");
 
 const DEMO_BLOOD_REQUESTS = [
   {
@@ -117,7 +119,7 @@ async function seedDemoBloodRequests() {
   const docs = DEMO_BLOOD_REQUESTS.map((item) => ({
     ...item,
     createdAt: now,
-    expiresAt: getRequestExpiry(item.neededWithinDays, now),
+    expiresAt: PERSISTENT_DEMO_EXPIRY,
   }));
 
   await BloodRequest.insertMany(docs);

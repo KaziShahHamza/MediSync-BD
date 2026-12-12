@@ -104,9 +104,9 @@ Keep **1–2 active branches** (`main` + 1 active phase branch) and cut annotate
 | `v0.6.0` | Phase 6 — `httpOnly` Cookie Auth, AES-256-GCM Encryption & `apiClient` (PR #8) | Tagged (`d2b75a3`) |
 | `v0.7.0` | Phase 7 — Bundle Lazy-Loading, Image Compression, AI Bangla Toggle & Analytics (PR #12) | Tagged (`634530c`) |
 | `v0.8.0` | Phase 8 — Resend/Brevo Email, OTP Reset, Google Login & Demo/Guest Modes (PR #13) | Tagged (`fd74e9c`) |
-| `v0.9.0` | Phase 9 Complete — Full UI/UX, Dark Mode, Motion, Mobile Nav & PDF Redesign (after PR #14d merges) | Planned |
-| `v0.10.0` | Phase 10 Complete — Validation & Vitest + Supertest CI Suite | Planned |
-| `v1.0.0` | Phase 11 Complete — Incremental TypeScript Foundation (Production v1.0) | Planned |
+| `v0.9.0` | Phase 9 Complete — Full UI/UX, Dark Mode, Motion, Mobile Nav & PDF Redesign (after PR #14d merges) | Tagged (`c2ab11d`) |
+| `v0.10.0` | Phase 10 Complete — Validation & Vitest + Supertest + Playwright CI Suite | Tagged (Phase 10) |
+| `v1.0.0` | Phase 11 Complete — Incremental TypeScript Foundation (Production v1.0) | Tagged (`b7b2f41`) |
 
 ---
 
