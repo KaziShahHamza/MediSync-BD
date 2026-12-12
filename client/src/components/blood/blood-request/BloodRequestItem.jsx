@@ -46,6 +46,12 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
                 My request
               </span>
             )}
+
+            {request.isDemo && (
+              <span className="mt-0.5 inline-block rounded-full border border-amber-300/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                Demo Only
+              </span>
+            )}
           </div>
         </div>
 
@@ -87,9 +93,11 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
           <p className="text-xs font-medium text-[var(--color-secondary)]">
             {formatTimeAgo(request.createdAt)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
-            {formatExpiry(request.expiresAt)}
-          </p>
+          {!request.isDemo && (
+            <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
+              {formatExpiry(request.expiresAt)}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center justify-end gap-1.5">
@@ -142,11 +150,17 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
                     My request
                   </span>
                 )}
+
+                {request.isDemo && (
+                  <span className="rounded-full border border-amber-300/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                    Demo Only
+                  </span>
+                )}
               </div>
 
               <p className="mt-0.5 text-xs text-[var(--color-muted)]">
-                {formatTimeAgo(request.createdAt)} ·{" "}
-                {formatExpiry(request.expiresAt)}
+                {formatTimeAgo(request.createdAt)}
+                {!request.isDemo && ` · ${formatExpiry(request.expiresAt)}`}
               </p>
             </div>
           </div>

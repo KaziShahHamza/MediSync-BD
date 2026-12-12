@@ -17,9 +17,15 @@ export default function DonorResultItem({ donor }) {
             <Droplets size={16} />
           </span>
 
-          <span className="text-sm font-bold text-[var(--color-heading)]">
-            {donor.bloodGroup}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-bold text-[var(--color-heading)]">
+              {donor.bloodGroup}
+            </span>
+
+            <span className="inline-block rounded-full border border-amber-300/60 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+              Demo Only
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5 text-sm text-[var(--color-text)]">
@@ -51,9 +57,14 @@ export default function DonorResultItem({ donor }) {
           </span>
 
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[var(--color-heading)]">
-              {donor.district}
-            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <p className="truncate text-sm font-semibold text-[var(--color-heading)]">
+                {donor.district}
+              </p>
+              <span className="inline-block rounded-full border border-amber-300/60 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                Demo Only
+              </span>
+            </div>
             <p className="truncate text-xs text-[var(--color-muted)]">
               {donor.upazila}
             </p>

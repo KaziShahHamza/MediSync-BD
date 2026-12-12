@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
 
   server-checks:
-    name: Server Syntax Check
+    name: Server Checks & Tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -45,3 +45,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+      - name: Run Unit & Integration Tests
+        env:
+          JWT_SECRET: ci-test-jwt-secret
+        run: npm test

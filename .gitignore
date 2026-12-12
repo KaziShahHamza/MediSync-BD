@@ -44,6 +44,8 @@ npm-debug.log*
 client/node_modules/
 client/dist/
 client/build/
+client/playwright-report/
+client/test-results/
 
 # Server specific
 server/node_modules/

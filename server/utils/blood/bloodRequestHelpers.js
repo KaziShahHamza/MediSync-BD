@@ -81,6 +81,7 @@ export function publicRequestData(request) {
     contactPhone: request.contactPhone || "",
     requesterName: request.requesterName || "",
     notes: request.notes || "",
+    isDemo: Boolean(request.isDemo),
     createdAt: request.createdAt,
     expiresAt: request.expiresAt,
   };

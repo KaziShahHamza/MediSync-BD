@@ -8,7 +8,9 @@
     "dev": "tsx server.js",
     "start": "tsx server.js",
     "typecheck": "tsc --noEmit",
-    "seed:demo": "tsx scripts/seedDemoPersonas.js"
+    "test": "vitest run",
+    "seed:demo": "tsx scripts/seedDemoPersonas.js",
+    "seed:blood-requests": "tsx scripts/seedDemoBloodRequests.js"
   },
   "author": "",
   "license": "ISC",
@@ -35,6 +37,8 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "supertest": "^7.3.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
