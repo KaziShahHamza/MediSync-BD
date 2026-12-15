@@ -7,17 +7,25 @@ A full-stack personal health dashboard for tracking health metrics, medicines, d
 - **Figma Design**: [MediSync on Figma](https://www.figma.com/design/Bdd2oF2yPWNJZDqm08U31k/MediSync?node-id=0-1&t=eSfSu3Ak84MerSCx-1)
 - **Local Design Assets**: [`figma/pages/`](figma/pages/)
 
-| Landing Page | Dashboard (Light) | Dashboard (Dark) | Mobile AI Assistant |
-| :---: | :---: | :---: | :---: |
-| <img src="figma/pages/landing-page.png" alt="Landing Page" height="260" /> | <img src="figma/pages/dashboard.png" alt="Dashboard Light" height="260" /> | <img src="figma/pages/dashboard-dark.png" alt="Dashboard Dark" height="260" /> | <img src="figma/pages/ai-assistant-mobile.png" alt="Mobile AI Assistant" height="260" /> |
+| Landing Page | Dashboard (Light) |
+| :---: | :---: |
+| <img src="figma/pages/landing-page.png" alt="Landing Page" width="100%" /> | <img src="figma/pages/dashboard.png" alt="Dashboard Light" width="100%" /> |
 
-| Health Tracking | Medicines | Doctors |
-| :---: | :---: | :---: |
-| <img src="figma/pages/health-tracking.png" alt="Health Tracking" height="260" /> | <img src="figma/pages/medicines.png" alt="Medicines" height="260" /> | <img src="figma/pages/doctors.png" alt="Doctors" height="260" /> |
+| Dashboard (Dark) | Health Tracking |
+| :---: | :---: |
+| <img src="figma/pages/dashboard-dark.png" alt="Dashboard Dark" width="100%" /> | <img src="figma/pages/health-tracking.png" alt="Health Tracking" width="100%" /> |
 
-| Blood Donor Search | 1-Page Clinical Report | Emergency Medical Card |
-| :---: | :---: | :---: |
-| <img src="figma/pages/blood-search.png" alt="Blood Search" height="260" /> | <img src="figma/pages/clinical-health-report.png" alt="Clinical Health Report" height="260" /> | <img src="figma/pages/emergency-medical-card.png" alt="Emergency Medical Card" height="260" /> |
+| Medicines | Doctors |
+| :---: | :---: |
+| <img src="figma/pages/medicines.png" alt="Medicines" width="100%" /> | <img src="figma/pages/doctors.png" alt="Doctors" width="100%" /> |
+
+| Blood Donor Search | Mobile AI Assistant |
+| :---: | :---: |
+| <img src="figma/pages/blood-search.png" alt="Blood Search" width="100%" /> | <img src="figma/pages/ai-assistant-mobile.png" alt="Mobile AI Assistant" width="320" /> |
+
+| 1-Page Clinical Report | Emergency Medical Card |
+| :---: | :---: |
+| <img src="figma/pages/clinical-health-report.png" alt="Clinical Health Report" width="100%" /> | <img src="figma/pages/emergency-medical-card.png" alt="Emergency Medical Card" width="100%" /> |
 
 ## Tech Stack
 
