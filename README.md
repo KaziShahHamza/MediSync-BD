@@ -2,6 +2,8 @@
 
 A full-stack personal health dashboard for tracking health metrics, medicines, doctors, prescriptions, medical reports, lifestyle scores, blood donor requests, and AI-assisted health summaries.
 
+- **Live Demo**: [https://medisync-tan.vercel.app/](https://medisync-tan.vercel.app/)
+
 ## Design & UI Preview
 
 - **Figma Design**: [MediSync on Figma](https://www.figma.com/design/Bdd2oF2yPWNJZDqm08U31k/MediSync?node-id=0-1&t=eSfSu3Ak84MerSCx-1)
